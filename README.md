@@ -93,7 +93,7 @@ feishu2wx render article.md --out article.html          # 渲染并导出 HTML
 feishu2wx publish article.md --title "文章标题"          # 推送到公众号草稿箱
 ```
 
-支持单次命令覆盖主题与排版项（如 `--theme blue --invert-h1 --text-align-mode justify`）。CLI 只读取用户级 `~/.feishu2wx/config.json`，凭证不应放入项目目录或提交到仓库。完整命令速查见 [cli/README.md](cli/README.md)。
+CLI 渲染和推送的经典、现代代码块默认使用 1.75 倍行高。支持单次命令覆盖主题与排版项（如 `--theme blue --invert-h1 --text-align-mode justify`）。CLI 只读取用户级 `~/.feishu2wx/config.json`，凭证不应放入项目目录或提交到仓库。完整命令速查见 [cli/README.md](cli/README.md)。
 
 ## 📚 文档导航
 

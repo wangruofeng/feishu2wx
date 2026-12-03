@@ -20,6 +20,18 @@ test('renderWechatHtml converts markdown to inline-styled WeChat HTML', () => {
   assert.match(html, /const/);
 });
 
+test('classic and modern CLI code blocks use a unitless line height of 1.75', () => {
+  const { renderWechatHtml } = require('./render-pipeline.cjs');
+  const { DEFAULT_THEME_CONFIG } = require('./config.cjs');
+  const { JSDOM } = require('jsdom');
+  for (const codeBlockStyle of ['classic', 'modern']) {
+    const html = renderWechatHtml('~~~js\nlet x = 1;\nx++;\n~~~', { ...DEFAULT_THEME_CONFIG, codeBlockStyle });
+    const { document } = new JSDOM(html).window;
+    assert.equal(document.querySelector('pre').style.lineHeight, '1.75');
+    assert.equal(document.querySelector('pre code').style.lineHeight, '1.75');
+  }
+});
+
 test('renderWechatHtml keeps native ordered markers inside the content box', () => {
   const { renderWechatHtml } = require('./render-pipeline.cjs');
   const { DEFAULT_THEME_CONFIG } = require('./config.cjs');

@@ -600,7 +600,8 @@ export function formatForWeChat(
   wechatLinkAutoAdapt: boolean = true,
   markerHighlightColor: MarkerHighlightColor = 'purple',
   syntaxTheme: MdSyntaxThemeKey = 'none',
-  wechatLinkFootnotes: boolean = false
+  wechatLinkFootnotes: boolean = false,
+  codeBlockLineHeight?: string
 ): string {
   const themeStyles = getThemeStyles(theme);
   const fontFamily = getFontFamily(font);
@@ -617,7 +618,7 @@ export function formatForWeChat(
   if (wechatLinkAutoAdapt && !wechatLinkFootnotes) {
     convertLinksToWechatText(tempDiv);
   }
-  applyThemeStyles(tempDiv, theme, themeStyles, fontFamily, showH1Underline, imageBorderStyle, imageBorderRadius, codeBlockStyle, invertH1, invertH2, alignH2Left, showH2Underline, legacyShowBlockquoteBg, blockquoteColorMode, blockquoteHeightMode, blockquoteBackgroundMode, textAlignMode, wechatLinkAutoAdapt, markerHighlightColor, codeThemeSurfaces);
+  applyThemeStyles(tempDiv, theme, themeStyles, fontFamily, showH1Underline, imageBorderStyle, imageBorderRadius, codeBlockStyle, invertH1, invertH2, alignH2Left, showH2Underline, legacyShowBlockquoteBg, blockquoteColorMode, blockquoteHeightMode, blockquoteBackgroundMode, textAlignMode, wechatLinkAutoAdapt, markerHighlightColor, codeThemeSurfaces, codeBlockLineHeight);
 
   return tempDiv.innerHTML;
 }
@@ -844,7 +845,8 @@ function applyThemeStyles(
   textAlignMode: 'left' | 'justify' = 'left',
   wechatLinkAutoAdapt: boolean = true,
   markerHighlightColor: MarkerHighlightColor = 'purple',
-  codeThemeSurfaces: CodeThemeSurfaces | null = null
+  codeThemeSurfaces: CodeThemeSurfaces | null = null,
+  codeBlockLineHeight?: string
 ): void {
   // 首先设置容器的字体，作为默认字体
   container.style.fontFamily = fontFamily;
@@ -1025,6 +1027,10 @@ function applyThemeStyles(
     // 确保保留空白字符
     newCodeEl.setAttribute('data-preserve-whitespace', 'true');
 
+    const lineHeight = codeBlockLineHeight ?? (isModern ? modernCodeBlockStyles.lineHeight : '1.5');
+    preEl.style.lineHeight = lineHeight;
+    newCodeEl.style.lineHeight = lineHeight;
+
     if (isModern) {
       // 现代样式：类似 IDE 的卡片代码块，配色跟随「源码配色」主题（默认 Atom One Dark）
       preEl.style.backgroundColor = codeThemeSurfaces?.background ?? modernCodeBlockStyles.preBackgroundColor;
@@ -1032,7 +1038,6 @@ function applyThemeStyles(
       preEl.style.borderRadius = modernCodeBlockStyles.borderRadius;
       preEl.style.marginBottom = '16px';
       preEl.style.fontSize = modernCodeBlockStyles.fontSize;
-      preEl.style.lineHeight = modernCodeBlockStyles.lineHeight;
       preEl.style.fontFamily = modernCodeBlockStyles.fontFamily;
       preEl.style.display = 'flex';
       preEl.style.flexDirection = 'column';
@@ -1055,7 +1060,6 @@ function applyThemeStyles(
       newCodeEl.style.color = codeThemeSurfaces?.text ?? modernCodeBlockStyles.codeTextColor;
       newCodeEl.style.borderRadius = '0';
       newCodeEl.style.fontSize = modernCodeBlockStyles.fontSize;
-      newCodeEl.style.lineHeight = modernCodeBlockStyles.lineHeight;
       newCodeEl.style.fontFamily = modernCodeBlockStyles.fontFamily;
       newCodeEl.style.minWidth = 'fit-content';
       newCodeEl.style.whiteSpace = 'pre';
@@ -1087,7 +1091,6 @@ function applyThemeStyles(
       preEl.style.overflowX = 'auto';
       preEl.style.marginBottom = '16px';
       preEl.style.fontSize = '14px';
-      preEl.style.lineHeight = '1.5';
       preEl.style.fontFamily = 'Consolas, Monaco, "Courier New", monospace';
       preEl.style.color = codeThemeSurfaces?.text ?? '#333';
       preEl.style.whiteSpace = 'pre';

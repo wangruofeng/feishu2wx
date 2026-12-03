@@ -77,7 +77,8 @@ function renderWechatHtml(markdown, config) {
     config.wechatLinkAutoAdapt !== false,
     config.markerHighlightColor,
     undefined,
-    config.wechatLinkFootnotes === true
+    config.wechatLinkFootnotes === true,
+    '1.75' // CLI 代码块的默认行高倍数
   );
 }
 
